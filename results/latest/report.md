@@ -1,7 +1,7 @@
 # MUI X Data Grid vs AG Grid vs TanStack Table vs Infinite Table — benchmark report
 
-- Run: `ci` · 2026-12-01T02:37:09.039Z
-- MUI X Data Grid 9.18.0 · AG Grid 36.3.0 · TanStack Table 9.3.1 · Infinite Table 11.0.2
+- Run: `ci` · 2026-12-02T03:05:18.655Z
+- MUI X Data Grid 9.18.0 · AG Grid 36.3.0 · TanStack Table 9.3.1 · Infinite Table 11.0.3
 - 1,000,000 rows (data checksum `1000000:19e5eebe`) × 20 columns, identical data for every grid
 - Chrome 136.0.7103.25 · headless · CPU throttling 1× · viewport 1400×1000
 - 5 measured runs per grid per scenario (+1 warmup, discarded), interleaved, fresh browser context per run
@@ -27,13 +27,13 @@ Mount the grid with all the rows (data already in memory). "Visible" = from setS
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Time to first rows painted (lower is better) | 624 ms (±31.0) | 727 ms (±16.9) | 584 ms (±3.24) | 433 ms (±13.9) | 0.69 × (0.65–0.75) **Infinite** | 0.60 × (0.57–0.63) **Infinite** | 0.74 × (0.73–0.79) **Infinite** |
-| Time until settled (lower is better) | 624 ms (±31.0) | 829 ms (±16.9) | 584 ms (±3.24) | 433 ms (±13.9) | 0.69 × (0.65–0.75) **Infinite** | 0.52 × (0.50–0.55) **Infinite** | 0.74 × (0.73–0.79) **Infinite** |
-| Main thread: scripting (lower is better) | 612 ms (±30.9) | 704 ms (±16.2) | 576 ms (±3.14) | 409 ms (±14.3) | 0.67 × (0.62–0.73) **Infinite** | 0.58 × (0.56–0.62) **Infinite** | 0.71 × (0.70–0.76) **Infinite** |
-| Main thread: layout (lower is better) | 4.31 ms (±0.15) | 6.66 ms (±1.02) | 3.92 ms (±0.12) | 4.52 ms (±0.11) | 1.05 × (0.99–1.10) ≈ | 0.68 × (0.51–0.73) **Infinite** | 1.15 × (1.12–1.22) **TanStack** |
-| Main thread: style recalc (lower is better) | 4.11 ms (±0.04) | 10.2 ms (±0.20) | 1.48 ms (±0.20) | 8.45 ms (±0.26) | 2.06 × (2.02–2.20) **MUI X** | 0.82 × (0.80–0.88) **Infinite** | 5.71 × (4.87–6.67) **TanStack** |
-| Main thread: all tasks (lower is better) | 627 ms (±31.2) | 733 ms (±16.8) | 586 ms (±3.30) | 466 ms (±21.4) | 0.74 × (0.69–0.83) **Infinite** | 0.64 × (0.61–0.68) **Infinite** | 0.79 × (0.78–0.85) **Infinite** |
-| JS heap retained by grid (lower is better) | 150 MB (±0.00) | 213 MB (±0.00) | 287 MB (±0.00) | 90.6 MB (±0.00) | 0.60 × (0.60–0.60) **Infinite** | 0.42 × (0.42–0.42) **Infinite** | 0.32 × (0.32–0.32) **Infinite** |
+| Time to first rows painted (lower is better) | 660 ms (±19.8) | 746 ms (±10.1) | 611 ms (±11.8) | 555 ms (±19.0) | 0.84 × (0.81–0.89) **Infinite** | 0.74 × (0.71–0.78) **Infinite** | 0.91 × (0.86–0.96) **Infinite** |
+| Time until settled (lower is better) | 660 ms (±19.8) | 849 ms (±10.1) | 611 ms (±11.8) | 555 ms (±19.0) | 0.84 × (0.81–0.89) **Infinite** | 0.65 × (0.63–0.69) **Infinite** | 0.91 × (0.86–0.96) **Infinite** |
+| Main thread: scripting (lower is better) | 646 ms (±19.6) | 721 ms (±10.2) | 602 ms (±11.8) | 531 ms (±17.7) | 0.82 × (0.79–0.87) **Infinite** | 0.74 × (0.70–0.77) **Infinite** | 0.88 × (0.83–0.93) **Infinite** |
+| Main thread: layout (lower is better) | 4.55 ms (±0.52) | 8.56 ms (±0.22) | 4.08 ms (±0.15) | 4.95 ms (±0.10) | 1.09 × (0.88–1.17) ≈ | 0.58 × (0.56–0.60) **Infinite** | 1.21 × (1.13–1.27) **TanStack** |
+| Main thread: style recalc (lower is better) | 4.23 ms (±0.07) | 10.4 ms (±0.19) | 1.32 ms (±0.05) | 9.00 ms (±0.26) | 2.13 × (2.05–2.22) **MUI X** | 0.87 × (0.83–0.90) **Infinite** | 6.84 × (6.40–7.15) **TanStack** |
+| Main thread: all tasks (lower is better) | 664 ms (±19.4) | 770 ms (±18.1) | 613 ms (±18.4) | 559 ms (±19.1) | 0.84 × (0.81–0.90) **Infinite** | 0.73 × (0.70–0.77) **Infinite** | 0.91 × (0.86–0.96) **Infinite** |
+| JS heap retained by grid (lower is better) | 150 MB (±0.00) | 213 MB (±0.02) | 287 MB (±0.00) | 90.6 MB (±0.02) | 0.60 × (0.60–0.60) **Infinite** | 0.42 × (0.42–0.42) **Infinite** | 0.32 × (0.32–0.32) **Infinite** |
 | DOM elements in grid (lower is better) | 529 (±0.00) | 637 (±0.00) | 352 (±0.00) | 609 (±0.00) | 1.15 × (1.15–1.15) **MUI X** | 0.96 × (0.96–0.96) **Infinite** | 1.73 × (1.73–1.73) **TanStack** |
 
 ## sort-string - 1,000,000 rows
@@ -42,12 +42,12 @@ Click the "code" column header (string column, unique-ish values) - first click 
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 3558 ms (±152) | 3239 ms (±152) | 4125 ms (±60.3) | 1377 ms (±36.9) | 0.39 × (0.37–0.42) **Infinite** | 0.43 × (0.41–0.47) **Infinite** | 0.33 × (0.33–0.35) **Infinite** |
-| Ascending: click to settled (lower is better) | 3558 ms (±152) | 3239 ms (±152) | 4125 ms (±60.3) | 1396 ms (±33.6) | 0.39 × (0.38–0.43) **Infinite** | 0.43 × (0.42–0.47) **Infinite** | 0.34 × (0.33–0.35) **Infinite** |
-| Descending: click to sorted rows painted (lower is better) | 3518 ms (±176) | 3208 ms (±135) | 3991 ms (±54.8) | 1479 ms (±34.2) | 0.42 × (0.39–0.44) **Infinite** | 0.46 × (0.44–0.49) **Infinite** | 0.37 × (0.35–0.38) **Infinite** |
-| Descending: click to settled (lower is better) | 3518 ms (±176) | 3208 ms (±135) | 3991 ms (±54.8) | 1479 ms (±34.2) | 0.42 × (0.39–0.44) **Infinite** | 0.46 × (0.44–0.49) **Infinite** | 0.37 × (0.35–0.38) **Infinite** |
-| Ascending: main thread scripting (lower is better) | 3547 ms (±152) | 3227 ms (±152) | 4117 ms (±60.1) | 1365 ms (±37.2) | 0.38 × (0.37–0.42) **Infinite** | 0.42 × (0.41–0.47) **Infinite** | 0.33 × (0.32–0.35) **Infinite** |
-| Descending: main thread scripting (lower is better) | 3509 ms (±176) | 3195 ms (±134) | 3982 ms (±54.4) | 1464 ms (±34.0) | 0.42 × (0.39–0.44) **Infinite** | 0.46 × (0.44–0.49) **Infinite** | 0.37 × (0.35–0.37) **Infinite** |
+| Ascending: click to sorted rows painted (lower is better) | 4234 ms (±106) | 3607 ms (±109) | 4673 ms (±135) | 1549 ms (±56.0) | 0.37 × (0.34–0.39) **Infinite** | 0.43 × (0.40–0.45) **Infinite** | 0.33 × (0.31–0.35) **Infinite** |
+| Ascending: click to settled (lower is better) | 4234 ms (±106) | 3607 ms (±109) | 4673 ms (±135) | 1563 ms (±56.9) | 0.37 × (0.34–0.39) **Infinite** | 0.43 × (0.40–0.45) **Infinite** | 0.33 × (0.31–0.35) **Infinite** |
+| Descending: click to sorted rows painted (lower is better) | 4261 ms (±245) | 3653 ms (±115) | 4674 ms (±82.7) | 1573 ms (±42.9) | 0.37 × (0.33–0.38) **Infinite** | 0.43 × (0.42–0.46) **Infinite** | 0.34 × (0.33–0.35) **Infinite** |
+| Descending: click to settled (lower is better) | 4261 ms (±245) | 3653 ms (±115) | 4674 ms (±82.7) | 1573 ms (±42.9) | 0.37 × (0.33–0.38) **Infinite** | 0.43 × (0.42–0.46) **Infinite** | 0.34 × (0.33–0.35) **Infinite** |
+| Ascending: main thread scripting (lower is better) | 4223 ms (±105) | 3591 ms (±109) | 4664 ms (±134) | 1537 ms (±56.4) | 0.36 × (0.34–0.38) **Infinite** | 0.43 × (0.40–0.45) **Infinite** | 0.33 × (0.31–0.34) **Infinite** |
+| Descending: main thread scripting (lower is better) | 4253 ms (±245) | 3640 ms (±115) | 4667 ms (±82.8) | 1553 ms (±42.8) | 0.37 × (0.33–0.38) **Infinite** | 0.43 × (0.41–0.46) **Infinite** | 0.33 × (0.32–0.35) **Infinite** |
 
 ## sort-number - 1,000,000 rows
 
@@ -55,12 +55,12 @@ Click the "salary" column header (number column, unique-ish values) - first clic
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 1917 ms (±55.7) | 2847 ms (±128) | 3268 ms (±201) | 506 ms (±22.5) | 0.26 × (0.25–0.28) **Infinite** | 0.18 × (0.16–0.19) **Infinite** | 0.15 × (0.14–0.16) **Infinite** |
-| Ascending: click to settled (lower is better) | 1917 ms (±55.7) | 2847 ms (±128) | 3268 ms (±201) | 512 ms (±21.4) | 0.27 × (0.25–0.29) **Infinite** | 0.18 × (0.16–0.19) **Infinite** | 0.16 × (0.14–0.17) **Infinite** |
-| Descending: click to sorted rows painted (lower is better) | 2440 ms (±71.8) | 3030 ms (±99.9) | 3257 ms (±195) | 502 ms (±42.4) | 0.21 × (0.19–0.24) **Infinite** | 0.17 × (0.16–0.19) **Infinite** | 0.15 × (0.14–0.18) **Infinite** |
-| Descending: click to settled (lower is better) | 2440 ms (±71.8) | 3030 ms (±99.9) | 3257 ms (±195) | 502 ms (±42.4) | 0.21 × (0.19–0.24) **Infinite** | 0.17 × (0.16–0.19) **Infinite** | 0.15 × (0.14–0.18) **Infinite** |
-| Ascending: main thread scripting (lower is better) | 1906 ms (±55.5) | 2831 ms (±130) | 3260 ms (±201) | 493 ms (±22.0) | 0.26 × (0.24–0.28) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.15 × (0.13–0.16) **Infinite** |
-| Descending: main thread scripting (lower is better) | 2432 ms (±72.2) | 3018 ms (±99.8) | 3250 ms (±194) | 487 ms (±42.3) | 0.20 × (0.19–0.23) **Infinite** | 0.16 × (0.15–0.19) **Infinite** | 0.15 × (0.13–0.17) **Infinite** |
+| Ascending: click to sorted rows painted (lower is better) | 2436 ms (±99.1) | 3560 ms (±96.3) | 4051 ms (±80.0) | 577 ms (±23.1) | 0.24 × (0.22–0.25) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
+| Ascending: click to settled (lower is better) | 2436 ms (±99.1) | 3560 ms (±96.3) | 4051 ms (±80.0) | 595 ms (±26.7) | 0.24 × (0.22–0.26) **Infinite** | 0.17 × (0.15–0.18) **Infinite** | 0.15 × (0.14–0.15) **Infinite** |
+| Descending: click to sorted rows painted (lower is better) | 3291 ms (±141) | 3654 ms (±125) | 4155 ms (±134) | 599 ms (±26.8) | 0.18 × (0.17–0.19) **Infinite** | 0.16 × (0.15–0.18) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
+| Descending: click to settled (lower is better) | 3291 ms (±141) | 3654 ms (±125) | 4155 ms (±134) | 599 ms (±26.8) | 0.18 × (0.17–0.19) **Infinite** | 0.16 × (0.15–0.18) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
+| Ascending: main thread scripting (lower is better) | 2425 ms (±98.8) | 3543 ms (±96.9) | 4044 ms (±80.2) | 565 ms (±21.8) | 0.23 × (0.22–0.24) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
+| Descending: main thread scripting (lower is better) | 3283 ms (±140) | 3641 ms (±125) | 4147 ms (±134) | 585 ms (±27.2) | 0.18 × (0.16–0.19) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
 
 ## scroll-jump - 1,000,000 rows
 
@@ -68,10 +68,10 @@ Programmatic jumps to 10 far-away scroll positions (like dragging the scrollbar 
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Jump to rows painted (median of jumps) (lower is better) | 21.4 ms (±0.68) | 30.1 ms (±0.70) | 10.5 ms (±0.40) | 30.0 ms (±0.58) | 1.40 × (1.34–1.48) **MUI X** | 1.00 × (0.97–1.04) ≈ | 2.86 × (2.65–2.94) **TanStack** |
-| Jump to rows painted (worst jump) (lower is better) | 42.9 ms (±1.04) | 66.5 ms (±1.65) | 30.4 ms (±3.04) | 45.3 ms (±1.99) | 1.06 × (0.99–1.12) ≈ | 0.68 × (0.64–0.72) **Infinite** | 1.49 × (1.25–1.59) **TanStack** |
-| Jump to settled (median of jumps) (lower is better) | 21.4 ms (±0.68) | 30.1 ms (±0.70) | 10.5 ms (±0.40) | 30.0 ms (±0.58) | 1.40 × (1.34–1.48) **MUI X** | 1.00 × (0.97–1.04) ≈ | 2.86 × (2.65–2.94) **TanStack** |
-| Main thread scripting (all jumps) (lower is better) | 144 ms (±3.56) | 209 ms (±5.27) | 70.2 ms (±4.43) | 183 ms (±2.50) | 1.27 × (1.23–1.33) **MUI X** | 0.87 × (0.86–0.93) **Infinite** | 2.61 × (2.34–2.75) **TanStack** |
+| Jump to rows painted (median of jumps) (lower is better) | 21.6 ms (±0.71) | 29.7 ms (±0.69) | 10.6 ms (±0.26) | 30.1 ms (±0.83) | 1.40 × (1.35–1.50) **MUI X** | 1.01 × (0.97–1.05) ≈ | 2.83 × (2.69–2.94) **TanStack** |
+| Jump to rows painted (worst jump) (lower is better) | 44.1 ms (±0.99) | 64.2 ms (±1.00) | 31.3 ms (±2.27) | 46.7 ms (±0.96) | 1.06 × (1.03–1.11) **MUI X** | 0.73 × (0.70–0.75) **Infinite** | 1.49 × (1.37–1.63) **TanStack** |
+| Jump to settled (median of jumps) (lower is better) | 21.6 ms (±0.71) | 29.7 ms (±0.69) | 10.6 ms (±0.26) | 30.1 ms (±0.83) | 1.40 × (1.35–1.50) **MUI X** | 1.01 × (0.97–1.05) ≈ | 2.83 × (2.69–2.94) **TanStack** |
+| Main thread scripting (all jumps) (lower is better) | 146 ms (±4.11) | 206 ms (±3.00) | 72.6 ms (±2.22) | 189 ms (±4.99) | 1.30 × (1.23–1.35) **MUI X** | 0.92 × (0.89–0.96) **Infinite** | 2.61 × (2.44–2.72) **TanStack** |
 
 ## scroll-vertical - 1,000,000 rows
 
@@ -79,18 +79,18 @@ Wheel-scroll down 24000px at 8000px/s (Input.synthesizeScrollGesture - real inpu
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 50.3 % (±0.00) | 50.1 % (±0.06) | 72.6 % (±24.9) | 61.8 % (±0.55) | 1.23 × (1.21–1.23) **Infinite** | 1.23 × (1.21–1.24) **Infinite** | 0.85 × (0.61–1.23) ≈ |
-| Frames presented without main-thread update (lower is better) | 49.5 % (±0.00) | 49.6 % (±0.06) | 27.0 % (±24.7) | 38.2 % (±0.55) | 0.77 × (0.77–0.79) **Infinite** | 0.77 × (0.76–0.79) **Infinite** | +11.2 (-11.5 to +38.8) ≈ |
-| Frames dropped (lower is better) | 0.27 % (±0.00) | 0.28 % (±0.13) | 0.27 % (±0.18) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | -0.27 (-0.40 to 0.00) ≈ |
-| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.14) | 60.0 fps (±0.00) | 57.1 fps (±0.68) | 0.95 × (0.95–0.97) **MUI X** | 0.95 × (0.95–0.97) **AG Grid** | 0.95 × (0.95–0.97) **TanStack** |
-| p95 rAF frame interval (lower is better) | 16.7 ms (±0.05) | 16.8 ms (±0.05) | 16.7 ms (±0.05) | 16.8 ms (±0.00) | 1.01 × (1.00–1.01) ≈ | 1.00 × (1.00–1.01) ≈ | 1.01 × (1.00–1.01) ≈ |
-| Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±7.42) | 16.8 ms (±0.00) | 100 ms (±25.3) | 5.95 × (2.98–6.95) **MUI X** | 5.95 × (2.98–6.95) **AG Grid** | 5.95 × (2.98–6.95) **TanStack** |
-| rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.24) | 0.00 % (±0.00) | 1.71 % (±0.30) | +1.71 (+1.69 to +2.29) **MUI X** | +1.71 (+1.17 to +2.29) **AG Grid** | +1.71 (+1.69 to +2.29) **TanStack** |
+| Frames fully presented (higher is better) | 50.3 % (±0.00) | 50.1 % (±0.15) | 69.5 % (±21.7) | 61.9 % (±2.07) | 1.23 × (1.14–1.23) **Infinite** | 1.24 × (1.14–1.24) **Infinite** | 0.89 × (0.61–1.23) ≈ |
+| Frames presented without main-thread update (lower is better) | 49.4 % (±0.00) | 49.6 % (±0.13) | 30.2 % (±21.5) | 38.1 % (±2.07) | 0.77 × (0.77–0.86) **Infinite** | 0.77 × (0.76–0.86) **Infinite** | +7.92 (-11.4 to +38.5) ≈ |
+| Frames dropped (lower is better) | 0.28 % (±0.00) | 0.28 % (±0.25) | 0.28 % (±0.19) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | -0.28 (-0.38 to 0.00) ≈ |
+| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.29) | 60.0 fps (±0.00) | 56.8 fps (±1.47) | 0.95 × (0.94–1.00) **MUI X** | 0.95 × (0.94–1.00) **AG Grid** | 0.95 × (0.94–1.00) **TanStack** |
+| p95 rAF frame interval (lower is better) | 16.8 ms (±0.04) | 16.7 ms (±0.05) | 16.8 ms (±0.05) | 16.8 ms (±0.04) | 1.00 × (1.00–1.01) ≈ | 1.01 × (1.00–1.01) ≈ | 1.00 × (0.99–1.01) ≈ |
+| Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±7.42) | 16.8 ms (±0.00) | 117 ms (±43.4) | 6.95 × (1.00–6.95) ≈ | 6.95 × (1.00–6.95) ≈ | 6.95 × (1.00–6.95) ≈ |
+| rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.49) | 0.00 % (±0.00) | 1.70 % (±0.87) | +1.70 (0.00 to +2.30) ≈ | +1.70 (0.00 to +2.30) ≈ | +1.70 (0.00 to +2.30) ≈ |
 | Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: scripting (lower is better) | 482 ms (±34.1) | 654 ms (±27.2) | 296 ms (±19.7) | 661 ms (±17.9) | 1.37 × (1.23–1.50) **MUI X** | 1.01 × (0.94–1.06) ≈ | 2.23 × (2.08–2.51) **TanStack** |
-| Main thread: layout (lower is better) | 53.7 ms (±3.74) | 88.8 ms (±2.64) | 70.4 ms (±3.70) | 83.3 ms (±4.50) | 1.55 × (1.36–1.70) **MUI X** | 0.94 × (0.89–1.03) ≈ | 1.18 × (1.08–1.30) **TanStack** |
-| Main thread: style recalc (lower is better) | 79.3 ms (±2.18) | 373 ms (±3.42) | 34.5 ms (±1.47) | 216 ms (±9.75) | 2.73 × (2.55–2.89) **MUI X** | 0.58 × (0.54–0.61) **Infinite** | 6.27 × (5.86–6.70) **TanStack** |
-| Main thread: all tasks (lower is better) | 1232 ms (±50.1) | 1659 ms (±50.5) | 844 ms (±29.2) | 1446 ms (±34.4) | 1.17 × (1.10–1.26) **MUI X** | 0.87 × (0.84–0.93) **Infinite** | 1.71 × (1.68–1.84) **TanStack** |
+| Main thread: scripting (lower is better) | 493 ms (±9.35) | 666 ms (±18.8) | 312 ms (±22.8) | 669 ms (±8.02) | 1.36 × (1.31–1.38) **MUI X** | 1.00 × (0.97–1.05) ≈ | 2.14 × (2.03–2.40) **TanStack** |
+| Main thread: layout (lower is better) | 54.6 ms (±0.80) | 89.5 ms (±3.03) | 71.8 ms (±3.22) | 87.3 ms (±2.01) | 1.60 × (1.55–1.65) **MUI X** | 0.98 × (0.93–1.02) ≈ | 1.22 × (1.12–1.27) **TanStack** |
+| Main thread: style recalc (lower is better) | 79.8 ms (±1.07) | 369 ms (±6.24) | 34.9 ms (±2.60) | 218 ms (±5.46) | 2.73 × (2.63–2.81) **MUI X** | 0.59 × (0.57–0.61) **Infinite** | 6.24 × (5.45–6.58) **TanStack** |
+| Main thread: all tasks (lower is better) | 1260 ms (±15.7) | 1664 ms (±35.2) | 851 ms (±25.8) | 1496 ms (±14.6) | 1.19 × (1.17–1.22) **MUI X** | 0.90 × (0.86–0.92) **Infinite** | 1.76 × (1.71–1.85) **TanStack** |
 
 ## scroll-horizontal - 1,000,000 rows
 
@@ -98,18 +98,18 @@ Wheel-scroll right/left over all columns, 4 sweeps at 4000px/s (Input.synthesize
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 67.3 % (±7.14) | 100 % (±0.00) | 80.3 % (±10.8) | 89.6 % (±3.51) | 1.33 × (1.11–1.44) **Infinite** | 0.90 × (0.88–0.97) **AG Grid** | 1.12 × (0.89–1.20) ≈ |
-| Frames presented without main-thread update (lower is better) | 31.6 % (±6.88) | 0.00 % (±0.00) | 19.0 % (±10.4) | 10.4 % (±3.51) | 0.33 × (0.11–0.58) **Infinite** | +10.4 (+3.42 to +12.5) **AG Grid** | -8.60 (-15.6 to +11.0) ≈ |
-| Frames dropped (lower is better) | 1.17 % (±0.25) | 0.00 % (±0.00) | 0.70 % (±0.39) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | -0.70 (-0.70 to 0.00) ≈ |
+| Frames fully presented (higher is better) | 67.3 % (±5.85) | 100 % (±0.00) | 80.3 % (±8.82) | 89.2 % (±4.86) | 1.33 × (1.11–1.43) **Infinite** | 0.89 × (0.84–0.96) **AG Grid** | 1.11 × (0.89–1.19) ≈ |
+| Frames presented without main-thread update (lower is better) | 31.6 % (±5.64) | 0.00 % (±0.00) | 19.0 % (±8.50) | 10.8 % (±4.86) | 0.34 × (0.13–0.57) **Infinite** | +10.8 (+4.14 to +16.1) **AG Grid** | -8.19 (-14.9 to +10.8) ≈ |
+| Frames dropped (lower is better) | 1.17 % (±0.21) | 0.00 % (±0.00) | 0.70 % (±0.31) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | -0.70 (-0.70 to 0.00) ≈ |
 | Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
-| p95 rAF frame interval (lower is better) | 16.7 ms (±0.05) | 16.8 ms (±0.05) | 16.7 ms (±0.04) | 16.7 ms (±0.04) | 1.00 × (0.99–1.01) ≈ | 0.99 × (0.99–1.00) ≈ | 1.00 × (0.99–1.01) ≈ |
+| p95 rAF frame interval (lower is better) | 16.7 ms (±0.04) | 16.8 ms (±0.05) | 16.8 ms (±0.04) | 16.7 ms (±0.04) | 1.00 × (0.99–1.01) ≈ | 0.99 × (0.99–1.00) ≈ | 0.99 × (0.99–1.00) ≈ |
 | Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
 | rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
 | Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: scripting (lower is better) | 276 ms (±7.81) | 189 ms (±3.52) | 116 ms (±8.11) | 142 ms (±4.50) | 0.51 × (0.49–0.54) **Infinite** | 0.75 × (0.71–0.78) **Infinite** | 1.22 × (1.08–1.28) **TanStack** |
-| Main thread: layout (lower is better) | 35.1 ms (±1.46) | 48.2 ms (±0.87) | 34.2 ms (±2.00) | 9.93 ms (±0.76) | 0.28 × (0.25–0.31) **Infinite** | 0.21 × (0.18–0.22) **Infinite** | 0.29 × (0.25–0.31) **Infinite** |
-| Main thread: style recalc (lower is better) | 19.8 ms (±1.11) | 34.9 ms (±0.42) | 10.1 ms (±0.54) | 39.2 ms (±1.95) | 1.98 × (1.79–2.12) **MUI X** | 1.12 × (1.05–1.20) **AG Grid** | 3.87 × (3.47–4.14) **TanStack** |
-| Main thread: all tasks (lower is better) | 613 ms (±13.1) | 449 ms (±8.25) | 321 ms (±15.3) | 437 ms (±10.2) | 0.71 × (0.68–0.73) **Infinite** | 0.97 × (0.93–1.01) ≈ | 1.36 × (1.25–1.42) **TanStack** |
+| Main thread: scripting (lower is better) | 314 ms (±30.3) | 209 ms (±11.8) | 131 ms (±7.10) | 146 ms (±6.49) | 0.46 × (0.42–0.56) **Infinite** | 0.70 × (0.64–0.77) **Infinite** | 1.11 × (1.01–1.22) **TanStack** |
+| Main thread: layout (lower is better) | 39.2 ms (±3.83) | 53.5 ms (±4.68) | 40.2 ms (±2.03) | 10.8 ms (±1.48) | 0.27 × (0.25–0.36) **Infinite** | 0.20 × (0.17–0.26) **Infinite** | 0.27 × (0.25–0.34) **Infinite** |
+| Main thread: style recalc (lower is better) | 21.8 ms (±1.68) | 37.3 ms (±1.17) | 11.6 ms (±0.57) | 42.7 ms (±2.28) | 1.96 × (1.78–2.24) **MUI X** | 1.15 × (1.08–1.23) **AG Grid** | 3.67 × (3.35–3.95) **TanStack** |
+| Main thread: all tasks (lower is better) | 674 ms (±46.8) | 495 ms (±34.6) | 354 ms (±16.2) | 456 ms (±24.4) | 0.68 × (0.63–0.77) **Infinite** | 0.92 × (0.82–1.02) ≈ | 1.29 × (1.18–1.42) **TanStack** |
 
 ## correctness-vertical - 1,000,000 rows
 
@@ -117,9 +117,9 @@ Same kind of vertical wheel gesture, faster (20000px/s). After every painted fra
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Blank samples (lower is better) | 0.00 % (±0.00) | 2.25 % (±0.32) | 3.29 % (±0.60) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Wrong/stale samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 54.0 % (±5.51) | +54.0 (+53.0 to +64.8) **MUI X** | +54.0 (+53.0 to +64.8) **AG Grid** | +54.0 (+53.0 to +64.8) **TanStack** |
-| Frames with any blank/wrong sample (lower is better) | 0.00 % (±0.00) | 11.3 % (±1.60) | 16.5 % (±3.02) | 88.0 % (±1.08) | +88.0 (+86.4 to +88.7) **MUI X** | 7.81 × (6.94–10.3) **AG Grid** | 5.35 × (4.90–8.69) **TanStack** |
+| Blank samples (lower is better) | 0.00 % (±0.00) | 2.90 % (±1.54) | 2.78 % (±0.93) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Wrong/stale samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 60.5 % (±3.43) | +60.5 (+57.1 to +65.3) **MUI X** | +60.5 (+57.1 to +65.3) **AG Grid** | +60.5 (+57.1 to +65.3) **TanStack** |
+| Frames with any blank/wrong sample (lower is better) | 0.00 % (±0.00) | 14.5 % (±7.72) | 13.9 % (±4.67) | 86.5 % (±1.54) | +86.5 (+85.5 to +89.5) **MUI X** | 5.97 × (4.20–60.6) **AG Grid** | 6.22 × (5.19–17.1) **TanStack** |
 | Worst frame: correct samples (higher is better) | 100 % (±0.00) | 80.0 % (±0.00) | 80.0 % (±0.00) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **MUI X** | 0.00 × (0.00–0.00) **AG Grid** | 0.00 × (0.00–0.00) **TanStack** |
 
 ## correctness-horizontal - 1,000,000 rows
@@ -139,10 +139,10 @@ Fast vertical wheel gesture (20000px/s) while recording what the compositor actu
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Captured frames with blank rows (lower is better) | 0.00 % (±0.00) | 26.0 % (±5.22) | 6.25 % (±2.49) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Blank body area (avg over frames) (lower is better) | 0.00 % (±0.00) | 10.7 % (±1.57) | 1.49 % (±0.79) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Worst frame: blank rows (lower is better) | 0.00 rows (±0.00) | 18.0 rows (±0.00) | 9.00 rows (±2.28) | 0.00 rows (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Captured frames (higher is better) | 66.0 (±1.30) | 52.0 (±1.48) | 67.0 (±1.82) | 70.0 (±1.30) | 1.06 × (1.03–1.11) **Infinite** | 1.35 × (1.30–1.40) **Infinite** | 1.04 × (1.03–1.11) **Infinite** |
+| Captured frames with blank rows (lower is better) | 0.00 % (±0.00) | 24.5 % (±1.67) | 4.62 % (±1.26) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Blank body area (avg over frames) (lower is better) | 0.00 % (±0.00) | 11.8 % (±1.31) | 2.29 % (±0.61) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Worst frame: blank rows (lower is better) | 0.00 rows (±0.00) | 18.0 rows (±0.00) | 14.0 rows (±3.44) | 0.00 rows (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Captured frames (higher is better) | 66.0 (±0.55) | 52.0 (±1.64) | 68.0 (±1.41) | 72.0 (±1.22) | 1.09 × (1.06–1.12) **Infinite** | 1.38 × (1.34–1.47) **Infinite** | 1.06 × (1.04–1.11) **Infinite** |
 
 ## updates-low - 1,000,000 rows
 
@@ -150,12 +150,12 @@ Live updates, low frequency. The grid shows the rows in the order of the data. 5
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 553 ms (±17.3) | 140 ms (±4.05) | 474 ms (±9.64) | 392 ms (±26.5) | 0.71 × (0.65–0.78) **Infinite** | 2.79 × (2.57–3.05) **AG Grid** | 0.83 × (0.76–0.89) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 665 ms (±25.1) | 150 ms (±5.53) | 663 ms (±11.5) | 437 ms (±11.5) | 0.66 × (0.61–0.69) **Infinite** | 2.91 × (2.77–3.08) **AG Grid** | 0.66 × (0.64–0.69) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 553 ms (±17.3) | 140 ms (±4.05) | 474 ms (±9.64) | 392 ms (±26.5) | 0.71 × (0.65–0.78) **Infinite** | 2.79 × (2.57–3.05) **AG Grid** | 0.83 × (0.76–0.89) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 3.20 ms (±1.59) | 2.83 ms (±0.11) | 3.92 ms (±0.32) | 2.67 ms (±0.14) | 0.84 × (0.41–1.02) ≈ | 0.94 × (0.88–1.02) ≈ | 0.68 × (0.59–0.73) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 1.95 ms (±0.06) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.37 ms (±0.02) | 0.19 × (0.18–0.21) **Infinite** | +0.37 (+0.36 to +0.41) **AG Grid** | +0.37 (+0.36 to +0.41) **TanStack** |
-| Main thread: all tasks (all updates) (lower is better) | 2855 ms (±78.1) | 845 ms (±23.9) | 2631 ms (±28.2) | 1974 ms (±63.8) | 0.69 × (0.66–0.72) **Infinite** | 2.34 × (2.23–2.48) **AG Grid** | 0.75 × (0.72–0.78) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 523 ms (±17.6) | 138 ms (±5.00) | 474 ms (±8.95) | 373 ms (±21.2) | 0.71 × (0.62–0.72) **Infinite** | 2.70 × (2.37–2.82) **AG Grid** | 0.79 × (0.70–0.81) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 664 ms (±50.8) | 150 ms (±4.24) | 676 ms (±12.5) | 447 ms (±20.5) | 0.67 × (0.59–0.72) **Infinite** | 2.98 × (2.85–3.27) **AG Grid** | 0.66 × (0.64–0.71) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 523 ms (±17.6) | 138 ms (±5.00) | 474 ms (±8.95) | 373 ms (±21.2) | 0.71 × (0.62–0.72) **Infinite** | 2.70 × (2.37–2.82) **AG Grid** | 0.79 × (0.70–0.81) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 2.70 ms (±0.18) | 2.89 ms (±0.19) | 3.96 ms (±0.37) | 2.58 ms (±0.12) | 0.96 × (0.84–0.99) **Infinite** | 0.89 × (0.80–0.99) **Infinite** | 0.65 × (0.57–0.75) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 1.82 ms (±0.12) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.37 ms (±0.01) | 0.20 × (0.18–0.22) **Infinite** | +0.37 (+0.36 to +0.39) **AG Grid** | +0.37 (+0.36 to +0.39) **TanStack** |
+| Main thread: all tasks (all updates) (lower is better) | 2741 ms (±153) | 844 ms (±21.6) | 2608 ms (±21.7) | 1952 ms (±100) | 0.71 × (0.61–0.72) **Infinite** | 2.31 × (2.10–2.42) **AG Grid** | 0.75 × (0.68–0.76) **Infinite** |
 
 ## updates-low-sorted - 1,000,000 rows
 
@@ -163,12 +163,12 @@ Live updates, low frequency. The grid shows sorted by salary, highest first - th
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 2393 ms (±59.4) | 4219 ms (±173) | 4517 ms (±212) | 555 ms (±42.3) | 0.23 × (0.21–0.26) **Infinite** | 0.13 × (0.12–0.15) **Infinite** | 0.12 × (0.11–0.14) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 2723 ms (±53.9) | 4466 ms (±165) | 4851 ms (±351) | 709 ms (±42.9) | 0.26 × (0.23–0.27) **Infinite** | 0.16 × (0.14–0.17) **Infinite** | 0.15 × (0.13–0.16) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 2393 ms (±59.4) | 4219 ms (±173) | 4517 ms (±212) | 555 ms (±42.3) | 0.23 × (0.21–0.26) **Infinite** | 0.13 × (0.12–0.15) **Infinite** | 0.12 × (0.11–0.14) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 5.13 ms (±0.13) | 4.26 ms (±0.27) | 7.15 ms (±0.23) | 9.76 ms (±0.98) | 1.90 × (1.62–2.09) **MUI X** | 2.29 × (1.92–2.51) **AG Grid** | 1.37 × (1.16–1.52) **TanStack** |
-| Main thread: style recalc (all updates) (lower is better) | 12.2 ms (±0.74) | 12.5 ms (±0.53) | 5.18 ms (±0.54) | 0.41 ms (±0.05) | 0.03 × (0.03–0.04) **Infinite** | 0.03 × (0.03–0.04) **Infinite** | 0.08 × (0.06–0.10) **Infinite** |
-| Main thread: all tasks (all updates) (lower is better) | 12160 ms (±269) | 21613 ms (±868) | 23064 ms (±1323) | 2905 ms (±188) | 0.24 × (0.22–0.26) **Infinite** | 0.13 × (0.12–0.15) **Infinite** | 0.13 × (0.11–0.14) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 2307 ms (±92.4) | 4280 ms (±110) | 4363 ms (±256) | 536 ms (±11.3) | 0.23 × (0.22–0.24) **Infinite** | 0.13 × (0.12–0.13) **Infinite** | 0.12 × (0.12–0.14) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 2724 ms (±96.4) | 4397 ms (±134) | 4872 ms (±215) | 667 ms (±33.5) | 0.24 × (0.23–0.26) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 2307 ms (±92.4) | 4280 ms (±110) | 4363 ms (±256) | 536 ms (±11.3) | 0.23 × (0.22–0.24) **Infinite** | 0.13 × (0.12–0.13) **Infinite** | 0.12 × (0.12–0.14) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 5.75 ms (±0.48) | 4.30 ms (±0.08) | 7.52 ms (±0.44) | 9.66 ms (±0.55) | 1.68 × (1.52–1.98) **MUI X** | 2.25 × (2.03–2.37) **AG Grid** | 1.29 × (1.15–1.39) **TanStack** |
+| Main thread: style recalc (all updates) (lower is better) | 12.2 ms (±0.95) | 12.6 ms (±2.52) | 5.78 ms (±0.47) | 0.38 ms (±0.05) | 0.03 × (0.03–0.04) **Infinite** | 0.03 × (0.02–0.04) **Infinite** | 0.06 × (0.06–0.09) **Infinite** |
+| Main thread: all tasks (all updates) (lower is better) | 11930 ms (±466) | 21715 ms (±499) | 23292 ms (±1056) | 2814 ms (±70.0) | 0.24 × (0.22–0.25) **Infinite** | 0.13 × (0.12–0.14) **Infinite** | 0.12 × (0.12–0.13) **Infinite** |
 
 ## updates-low-filtered - 1,000,000 rows
 
@@ -176,12 +176,12 @@ Live updates, low frequency. The grid shows filtered to a salary of at least 115
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 679 ms (±20.6) | 265 ms (±8.83) | 1524 ms (±45.1) | 271 ms (±20.3) | 0.40 × (0.38–0.46) **Infinite** | 1.02 × (0.97–1.19) ≈ | 0.18 × (0.17–0.21) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 818 ms (±17.7) | 299 ms (±7.48) | 1857 ms (±55.5) | 368 ms (±17.6) | 0.45 × (0.41–0.47) **Infinite** | 1.23 × (1.11–1.26) **AG Grid** | 0.20 × (0.18–0.21) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 679 ms (±20.6) | 265 ms (±8.83) | 1524 ms (±45.1) | 271 ms (±19.9) | 0.40 × (0.38–0.46) **Infinite** | 1.03 × (0.97–1.19) ≈ | 0.18 × (0.17–0.21) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 3.86 ms (±0.16) | 4.52 ms (±0.11) | 3.98 ms (±0.32) | 4.58 ms (±0.43) | 1.19 × (0.97–1.25) ≈ | 1.01 × (0.84–1.05) ≈ | 1.15 × (0.91–1.30) ≈ |
-| Main thread: style recalc (all updates) (lower is better) | 3.17 ms (±0.12) | 1.84 ms (±0.11) | 1.19 ms (±0.09) | 0.56 ms (±0.03) | 0.18 × (0.16–0.19) **Infinite** | 0.30 × (0.27–0.32) **Infinite** | 0.47 × (0.41–0.51) **Infinite** |
-| Main thread: all tasks (all updates) (lower is better) | 3519 ms (±98.0) | 1425 ms (±34.2) | 7486 ms (±229) | 1457 ms (±86.4) | 0.41 × (0.39–0.46) **Infinite** | 1.02 × (0.96–1.15) ≈ | 0.19 × (0.19–0.22) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 680 ms (±9.16) | 267 ms (±4.28) | 1530 ms (±17.9) | 277 ms (±7.68) | 0.41 × (0.40–0.43) **Infinite** | 1.04 × (1.01–1.09) **AG Grid** | 0.18 × (0.18–0.19) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 812 ms (±6.84) | 301 ms (±6.61) | 1850 ms (±30.3) | 344 ms (±11.3) | 0.42 × (0.42–0.45) **Infinite** | 1.15 × (1.12–1.24) **AG Grid** | 0.19 × (0.18–0.20) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 680 ms (±9.16) | 267 ms (±4.28) | 1530 ms (±17.9) | 277 ms (±8.49) | 0.41 × (0.40–0.43) **Infinite** | 1.04 × (1.01–1.09) **AG Grid** | 0.18 × (0.18–0.19) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 3.92 ms (±0.04) | 4.50 ms (±0.15) | 4.06 ms (±0.29) | 4.00 ms (±0.55) | 1.02 × (0.98–1.30) ≈ | 0.89 × (0.85–1.13) ≈ | 0.98 × (0.90–1.27) ≈ |
+| Main thread: style recalc (all updates) (lower is better) | 3.17 ms (±0.09) | 1.85 ms (±0.09) | 1.13 ms (±0.15) | 0.53 ms (±0.03) | 0.17 × (0.15–0.18) **Infinite** | 0.28 × (0.25–0.31) **Infinite** | 0.46 × (0.37–0.50) **Infinite** |
+| Main thread: all tasks (all updates) (lower is better) | 3526 ms (±39.9) | 1446 ms (±21.7) | 7514 ms (±127) | 1466 ms (±22.2) | 0.42 × (0.41–0.43) **Infinite** | 1.01 × (0.99–1.04) ≈ | 0.20 × (0.19–0.20) **Infinite** |
 
 ## updates-low-grouped - 1,000,000 rows
 
@@ -189,12 +189,12 @@ Live updates, low frequency. The grid shows grouped by department (10 collapsed 
 
 | Metric | TanStack median (sd) | Infinite median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 1887 ms (±38.1) | 850 ms (±36.1) | 0.45 × (0.42–0.47) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 2670 ms (±193) | 999 ms (±26.2) | 0.37 × (0.33–0.40) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 1887 ms (±38.1) | 850 ms (±36.1) | 0.45 × (0.42–0.47) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 2.29 ms (±0.09) | 1.53 ms (±0.07) | 0.67 × (0.61–0.72) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 0.47 ms (±0.04) | +0.47 (+0.45 to +0.55) **TanStack** |
-| Main thread: all tasks (all updates) (lower is better) | 10452 ms (±488) | 4367 ms (±153) | 0.42 × (0.38–0.43) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 1865 ms (±36.1) | 808 ms (±9.78) | 0.43 × (0.42–0.45) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 2639 ms (±60.2) | 991 ms (±12.1) | 0.38 × (0.36–0.39) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 1865 ms (±36.1) | 808 ms (±9.78) | 0.43 × (0.42–0.45) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 2.14 ms (±0.20) | 1.46 ms (±0.10) | 0.68 × (0.62–0.83) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 0.47 ms (±0.01) | +0.47 (+0.47 to +0.50) **TanStack** |
+| Main thread: all tasks (all updates) (lower is better) | 10300 ms (±94.0) | 4214 ms (±53.1) | 0.41 × (0.40–0.42) **Infinite** |
 
 ## updates-high - 1,000,000 rows
 
@@ -202,15 +202,15 @@ Live updates, high frequency. The grid shows the rows in the order of the data. 
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 1181 ms (±104) | 234 ms (±25.8) | 796 ms (±160) | 458 ms (±85.4) | 0.39 × (0.32–0.50) **Infinite** | 1.96 × (1.60–2.57) **AG Grid** | 0.58 × (0.48–0.98) **Infinite** |
-| Update delay, p95 (lower is better) | 651 ms (±14.7) | 127 ms (±2.63) | 634 ms (±7.77) | 361 ms (±17.4) | 0.55 × (0.51–0.58) **Infinite** | 2.84 × (2.60–2.96) **AG Grid** | 0.57 × (0.52–0.59) **Infinite** |
-| Frames committed per second (higher is better) | 2.52 fps (±0.05) | 7.39 fps (±0.11) | 1.87 fps (±0.05) | 4.61 fps (±0.48) | 1.83 × (1.64–2.15) **Infinite** | 0.62 × (0.56–0.73) **AG Grid** | 2.46 × (2.21–2.91) **Infinite** |
-| Gap between frames, p95 (lower is better) | 753 ms (±23.3) | 171 ms (±3.82) | 763 ms (±12.5) | 424 ms (±9.02) | 0.56 × (0.55–0.60) **Infinite** | 2.48 × (2.41–2.59) **AG Grid** | 0.56 × (0.54–0.57) **Infinite** |
-| Longest gap between frames (lower is better) | 764 ms (±15.3) | 269 ms (±8.57) | 823 ms (±13.1) | 491 ms (±37.1) | 0.64 × (0.56–0.69) **Infinite** | 1.82 × (1.59–1.98) **AG Grid** | 0.60 × (0.52–0.64) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 4540 ms (±103) | 2469 ms (±30.4) | 4283 ms (±138) | 3736 ms (±89.1) | 0.82 × (0.81–0.86) **Infinite** | 1.51 × (1.48–1.58) **AG Grid** | 0.87 × (0.85–0.93) **Infinite** |
-| Main thread: layout (lower is better) | 2.52 ms (±0.09) | 16.8 ms (±0.50) | 6.34 ms (±0.24) | 5.33 ms (±0.26) | 2.11 × (1.97–2.25) **MUI X** | 0.32 × (0.29–0.34) **Infinite** | 0.84 × (0.77–0.90) **Infinite** |
-| Main thread: style recalc (lower is better) | 1.73 ms (±0.06) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.37 ms (±0.01) | 0.21 × (0.20–0.22) **Infinite** | +0.37 (+0.35 to +0.38) **AG Grid** | +0.37 (+0.35 to +0.38) **TanStack** |
-| Main thread: all tasks (lower is better) | 5162 ms (±104) | 4194 ms (±25.1) | 4777 ms (±159) | 4439 ms (±85.3) | 0.86 × (0.84–0.90) **Infinite** | 1.06 × (1.04–1.09) **AG Grid** | 0.93 × (0.91–1.00) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 1149 ms (±153) | 189 ms (±32.8) | 809 ms (±44.0) | 603 ms (±121) | 0.53 × (0.34–0.61) **Infinite** | 3.19 × (2.09–4.16) **AG Grid** | 0.75 × (0.49–0.87) **Infinite** |
+| Update delay, p95 (lower is better) | 650 ms (±26.9) | 127 ms (±3.06) | 630 ms (±13.8) | 372 ms (±25.7) | 0.57 × (0.51–0.63) **Infinite** | 2.93 × (2.69–3.22) **AG Grid** | 0.59 × (0.54–0.65) **Infinite** |
+| Frames committed per second (higher is better) | 2.53 fps (±0.07) | 7.51 fps (±0.12) | 1.88 fps (±0.02) | 4.49 fps (±0.32) | 1.77 × (1.62–1.98) **Infinite** | 0.60 × (0.55–0.67) **AG Grid** | 2.39 × (2.19–2.67) **Infinite** |
+| Gap between frames, p95 (lower is better) | 756 ms (±25.6) | 169 ms (±2.41) | 757 ms (±12.5) | 437 ms (±21.0) | 0.58 × (0.54–0.63) **Infinite** | 2.58 × (2.42–2.78) **AG Grid** | 0.58 × (0.54–0.61) **Infinite** |
+| Longest gap between frames (lower is better) | 784 ms (±25.7) | 258 ms (±7.83) | 809 ms (±17.4) | 497 ms (±38.2) | 0.63 × (0.60–0.76) **Infinite** | 1.93 × (1.78–2.21) **AG Grid** | 0.61 × (0.58–0.70) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 4513 ms (±150) | 2439 ms (±36.3) | 4313 ms (±46.5) | 3864 ms (±127) | 0.86 × (0.81–0.89) **Infinite** | 1.58 × (1.52–1.67) **AG Grid** | 0.90 × (0.86–0.94) **Infinite** |
+| Main thread: layout (lower is better) | 2.53 ms (±0.09) | 16.9 ms (±0.47) | 6.54 ms (±0.14) | 5.69 ms (±0.28) | 2.25 × (2.09–2.42) **MUI X** | 0.34 × (0.31–0.36) **Infinite** | 0.87 × (0.82–0.92) **Infinite** |
+| Main thread: style recalc (lower is better) | 1.78 ms (±0.09) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.41 ms (±0.05) | 0.23 × (0.20–0.27) **Infinite** | +0.41 (+0.37 to +0.48) **AG Grid** | +0.41 (+0.37 to +0.48) **TanStack** |
+| Main thread: all tasks (lower is better) | 5130 ms (±153) | 4149 ms (±33.0) | 4805 ms (±42.4) | 4584 ms (±117) | 0.89 × (0.84–0.92) **Infinite** | 1.10 × (1.06–1.13) **AG Grid** | 0.95 × (0.91–0.97) **Infinite** |
 
 ## updates-high-sorted - 1,000,000 rows
 
@@ -218,15 +218,15 @@ Live updates, high frequency. The grid shows sorted by salary, highest first - t
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 2518 ms (±143) | 8174 ms (±1821) | 4789 ms (±305) | 864 ms (±192) | 0.34 × (0.20–0.40) **Infinite** | 0.11 × (0.06–0.19) **Infinite** | 0.18 × (0.10–0.21) **Infinite** |
-| Update delay, p95 (lower is better) | 2102 ms (±38.8) | 4003 ms (±155) | 4183 ms (±325) | 583 ms (±20.8) | 0.28 × (0.27–0.29) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.14 × (0.13–0.15) **Infinite** |
-| Frames committed per second (higher is better) | 0.62 fps (±0.01) | 0.24 fps (±0.01) | 0.23 fps (±0.01) | 2.88 fps (±0.08) | 4.67 × (4.39–4.76) **Infinite** | 11.9 × (11.1–12.5) **Infinite** | 12.6 × (11.8–13.1) **Infinite** |
-| Gap between frames, p95 (lower is better) | 2285 ms (±40.0) | 7557 ms (±250) | 4649 ms (±205) | 686 ms (±17.8) | 0.30 × (0.29–0.31) **Infinite** | 0.09 × (0.08–0.09) **Infinite** | 0.15 × (0.14–0.16) **Infinite** |
-| Longest gap between frames (lower is better) | 2316 ms (±32.4) | 7934 ms (±265) | 4679 ms (±212) | 767 ms (±58.5) | 0.33 × (0.30–0.36) **Infinite** | 0.10 × (0.08–0.10) **Infinite** | 0.16 × (0.15–0.18) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 6236 ms (±143) | 11651 ms (±1692) | 8653 ms (±305) | 4338 ms (±175) | 0.70 × (0.64–0.73) **Infinite** | 0.37 × (0.34–0.53) **Infinite** | 0.50 × (0.46–0.52) **Infinite** |
-| Main thread: layout (lower is better) | 2.73 ms (±0.10) | 2.80 ms (±0.58) | 3.27 ms (±0.36) | 14.2 ms (±0.55) | 5.21 × (4.87–5.54) **MUI X** | 5.07 × (4.54–8.51) **AG Grid** | 4.35 × (3.49–4.59) **TanStack** |
-| Main thread: style recalc (lower is better) | 4.80 ms (±0.40) | 7.85 ms (±1.31) | 2.42 ms (±0.31) | 0.37 ms (±0.06) | 0.08 × (0.06–0.10) **Infinite** | 0.05 × (0.04–0.07) **Infinite** | 0.15 × (0.13–0.23) **Infinite** |
-| Main thread: all tasks (lower is better) | 6499 ms (±143) | 12143 ms (±1714) | 8771 ms (±305) | 4846 ms (±191) | 0.75 × (0.69–0.78) **Infinite** | 0.40 × (0.37–0.56) **Infinite** | 0.55 × (0.51–0.58) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 3522 ms (±314) | 4943 ms (±95.6) | 5758 ms (±304) | 976 ms (±126) | 0.28 × (0.23–0.33) **Infinite** | 0.20 × (0.17–0.24) **Infinite** | 0.17 × (0.14–0.20) **Infinite** |
+| Update delay, p95 (lower is better) | 2459 ms (±150) | 4000 ms (±50.6) | 4843 ms (±367) | 652 ms (±52.7) | 0.26 × (0.22–0.28) **Infinite** | 0.16 × (0.14–0.17) **Infinite** | 0.13 × (0.11–0.15) **Infinite** |
+| Frames committed per second (higher is better) | 0.53 fps (±0.02) | 0.22 fps (±0.00) | 0.21 fps (±0.01) | 2.38 fps (±0.11) | 4.47 × (4.16–4.84) **Infinite** | 10.6 × (9.90–11.1) **Infinite** | 11.6 × (10.8–12.2) **Infinite** |
+| Gap between frames, p95 (lower is better) | 2646 ms (±140) | 8379 ms (±90.8) | 5072 ms (±250) | 775 ms (±27.0) | 0.29 × (0.26–0.30) **Infinite** | 0.09 × (0.09–0.09) **Infinite** | 0.15 × (0.14–0.16) **Infinite** |
+| Longest gap between frames (lower is better) | 2673 ms (±151) | 8814 ms (±95.6) | 5094 ms (±262) | 815 ms (±27.9) | 0.30 × (0.27–0.32) **Infinite** | 0.09 × (0.09–0.10) **Infinite** | 0.16 × (0.15–0.17) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 7239 ms (±314) | 8714 ms (±95.6) | 9621 ms (±304) | 4482 ms (±126) | 0.62 × (0.58–0.65) **Infinite** | 0.51 × (0.50–0.54) **Infinite** | 0.47 × (0.45–0.50) **Infinite** |
+| Main thread: layout (lower is better) | 2.89 ms (±0.20) | 1.67 ms (±0.03) | 3.57 ms (±0.52) | 14.0 ms (±2.59) | 4.84 × (4.28–6.67) **MUI X** | 8.38 × (7.73–11.6) **AG Grid** | 3.91 × (3.10–5.40) **TanStack** |
+| Main thread: style recalc (lower is better) | 5.08 ms (±0.44) | 5.16 ms (±0.02) | 2.48 ms (±0.44) | 0.29 ms (±0.07) | 0.06 × (0.05–0.09) **Infinite** | 0.06 × (0.05–0.09) **Infinite** | 0.12 × (0.10–0.19) **Infinite** |
+| Main thread: all tasks (lower is better) | 7503 ms (±314) | 9164 ms (±96.3) | 9740 ms (±304) | 4964 ms (±125) | 0.66 × (0.62–0.69) **Infinite** | 0.54 × (0.53–0.56) **Infinite** | 0.51 × (0.49–0.54) **Infinite** |
 
 ## updates-high-filtered - 1,000,000 rows
 
@@ -234,15 +234,15 @@ Live updates, high frequency. The grid shows filtered to a salary of at least 11
 
 | Metric | MUI X median (sd) | AG Grid median (sd) | TanStack median (sd) | Infinite median (sd) | Infinite vs MUI X | Infinite vs AG Grid | Infinite vs TanStack |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 935 ms (±133) | 351 ms (±77.6) | 1786 ms (±74.5) | 408 ms (±71.5) | 0.44 × (0.34–0.58) **Infinite** | 1.16 × (0.79–1.52) ≈ | 0.23 × (0.21–0.30) **Infinite** |
-| Update delay, p95 (lower is better) | 688 ms (±11.6) | 257 ms (±2.34) | 1653 ms (±23.0) | 278 ms (±16.8) | 0.40 × (0.38–0.45) **Infinite** | 1.08 × (1.03–1.20) **AG Grid** | 0.17 × (0.16–0.19) **Infinite** |
-| Frames committed per second (higher is better) | 2.03 fps (±0.05) | 3.70 fps (±0.04) | 0.69 fps (±0.01) | 6.15 fps (±0.13) | 3.02 × (2.92–3.19) **Infinite** | 1.66 × (1.60–1.68) **Infinite** | 8.87 × (8.56–9.06) **Infinite** |
-| Gap between frames, p95 (lower is better) | 769 ms (±49.6) | 365 ms (±9.77) | 1814 ms (±25.1) | 328 ms (±10.2) | 0.43 × (0.37–0.45) **Infinite** | 0.90 × (0.88–0.97) **Infinite** | 0.18 × (0.18–0.19) **Infinite** |
-| Longest gap between frames (lower is better) | 777 ms (±83.6) | 642 ms (±9.12) | 1867 ms (±28.1) | 427 ms (±26.0) | 0.55 × (0.45–0.59) **Infinite** | 0.66 × (0.60–0.71) **Infinite** | 0.23 × (0.21–0.25) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 4427 ms (±130) | 3381 ms (±53.7) | 5550 ms (±70.9) | 3549 ms (±82.4) | 0.80 × (0.76–0.84) **Infinite** | 1.05 × (1.02–1.10) **AG Grid** | 0.64 × (0.63–0.67) **Infinite** |
-| Main thread: layout (lower is better) | 4.52 ms (±0.34) | 9.70 ms (±0.25) | 2.94 ms (±0.13) | 9.49 ms (±0.61) | 2.10 × (1.82–2.20) **MUI X** | 0.98 × (0.86–1.02) ≈ | 3.22 × (2.84–3.38) **TanStack** |
-| Main thread: style recalc (lower is better) | 3.55 ms (±0.22) | 3.14 ms (±0.12) | 0.89 ms (±0.03) | 0.98 ms (±0.09) | 0.28 × (0.25–0.31) **Infinite** | 0.31 × (0.28–0.36) **Infinite** | 1.10 × (0.99–1.26) ≈ |
-| Main thread: all tasks (lower is better) | 5159 ms (±41.0) | 4313 ms (±78.5) | 5767 ms (±75.2) | 4390 ms (±69.8) | 0.85 × (0.84–0.87) **Infinite** | 1.02 × (0.98–1.05) ≈ | 0.76 × (0.75–0.79) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 960 ms (±122) | 324 ms (±59.1) | 1832 ms (±84.9) | 450 ms (±49.6) | 0.47 × (0.37–0.53) **Infinite** | 1.39 × (1.02–1.69) **AG Grid** | 0.25 × (0.21–0.28) **Infinite** |
+| Update delay, p95 (lower is better) | 695 ms (±5.69) | 255 ms (±5.48) | 1635 ms (±50.8) | 280 ms (±4.96) | 0.40 × (0.40–0.42) **Infinite** | 1.10 × (1.06–1.13) **AG Grid** | 0.17 × (0.16–0.18) **Infinite** |
+| Frames committed per second (higher is better) | 2.02 fps (±0.05) | 3.72 fps (±0.05) | 0.69 fps (±0.01) | 5.87 fps (±0.20) | 2.90 × (2.78–3.05) **Infinite** | 1.58 × (1.51–1.65) **Infinite** | 8.53 × (8.17–8.91) **Infinite** |
+| Gap between frames, p95 (lower is better) | 773 ms (±40.5) | 368 ms (±7.73) | 1798 ms (±48.6) | 334 ms (±3.48) | 0.43 × (0.39–0.44) **Infinite** | 0.91 × (0.89–0.95) **Infinite** | 0.19 × (0.18–0.19) **Infinite** |
+| Longest gap between frames (lower is better) | 778 ms (±70.7) | 633 ms (±9.94) | 1839 ms (±56.0) | 411 ms (±19.7) | 0.53 × (0.44–0.55) **Infinite** | 0.65 × (0.60–0.68) **Infinite** | 0.22 × (0.20–0.23) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 4455 ms (±122) | 3351 ms (±59.2) | 5595 ms (±80.4) | 3560 ms (±55.5) | 0.80 × (0.75–0.82) **Infinite** | 1.06 × (1.03–1.09) **AG Grid** | 0.64 × (0.62–0.66) **Infinite** |
+| Main thread: layout (lower is better) | 4.62 ms (±0.37) | 9.83 ms (±0.32) | 3.18 ms (±0.17) | 9.53 ms (±0.38) | 2.06 × (1.78–2.19) **MUI X** | 0.97 × (0.92–1.04) ≈ | 3.00 × (2.82–3.28) **TanStack** |
+| Main thread: style recalc (lower is better) | 3.50 ms (±0.48) | 2.98 ms (±0.14) | 0.91 ms (±0.01) | 1.00 ms (±0.02) | 0.29 × (0.22–0.30) **Infinite** | 0.34 × (0.31–0.34) **Infinite** | 1.10 × (1.05–1.14) **TanStack** |
+| Main thread: all tasks (lower is better) | 5189 ms (±33.7) | 4285 ms (±59.2) | 5814 ms (±84.9) | 4432 ms (±48.2) | 0.85 × (0.84–0.87) **Infinite** | 1.03 × (1.01–1.05) **AG Grid** | 0.76 × (0.74–0.78) **Infinite** |
 
 ## updates-high-grouped - 1,000,000 rows
 
@@ -250,12 +250,12 @@ Live updates, high frequency. The grid shows grouped by department (10 collapsed
 
 | Metric | TanStack median (sd) | Infinite median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 3336 ms (±133) | 1190 ms (±100) | 0.36 × (0.33–0.41) **Infinite** |
-| Update delay, p95 (lower is better) | 1860 ms (±70.8) | 768 ms (±14.6) | 0.41 × (0.39–0.43) **Infinite** |
-| Frames committed per second (higher is better) | 0.55 fps (±0.01) | 1.74 fps (±0.16) | 3.18 × (2.73–3.44) **Infinite** |
-| Gap between frames, p95 (lower is better) | 2033 ms (±62.8) | 1059 ms (±27.7) | 0.52 × (0.50–0.55) **Infinite** |
-| Longest gap between frames (lower is better) | 2082 ms (±72.2) | 1148 ms (±31.9) | 0.55 × (0.53–0.58) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 7106 ms (±133) | 4834 ms (±100) | 0.68 × (0.65–0.71) **Infinite** |
-| Main thread: layout (lower is better) | 1.61 ms (±0.08) | 1.72 ms (±0.11) | 1.07 × (1.00–1.22) ≈ |
-| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 0.29 ms (±0.05) | +0.29 (+0.27 to +0.39) **TanStack** |
-| Main thread: all tasks (lower is better) | 7317 ms (±414) | 5171 ms (±100) | 0.71 × (0.63–0.73) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 1923 ms (±733) | 1617 ms (±69.3) | 0.84 × (0.45–0.86) **Infinite** |
+| Update delay, p95 (lower is better) | 1935 ms (±75.9) | 829 ms (±7.33) | 0.43 × (0.41–0.45) **Infinite** |
+| Frames committed per second (higher is better) | 0.51 fps (±0.01) | 1.63 fps (±0.16) | 3.21 × (2.80–3.60) **Infinite** |
+| Gap between frames, p95 (lower is better) | 2128 ms (±72.6) | 1111 ms (±30.3) | 0.52 × (0.49–0.54) **Infinite** |
+| Longest gap between frames (lower is better) | 2157 ms (±76.3) | 1181 ms (±50.1) | 0.55 × (0.51–0.58) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 5744 ms (±710) | 5261 ms (±71.2) | 0.92 × (0.72–0.92) **Infinite** |
+| Main thread: layout (lower is better) | 1.28 ms (±0.14) | 1.70 ms (±0.13) | 1.32 × (1.09–1.48) **TanStack** |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 0.36 ms (±0.02) | +0.36 (+0.35 to +0.40) **TanStack** |
+| Main thread: all tasks (lower is better) | 5904 ms (±733) | 5599 ms (±68.1) | 0.95 × (0.74–0.95) **Infinite** |
