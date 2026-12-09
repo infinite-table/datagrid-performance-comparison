@@ -1,4 +1,4 @@
-# DataGrid performance comparison: Infinite Table vs MUI X Data Grid, AG Grid and TanStack Table
+# React DataGrid performance comparison: Infinite Table vs MUI X Data Grid, AG Grid and TanStack Table
 
 A reproducible benchmark of four React DataGrids at 1,000,000 rows: mount
 time, memory, sorting, scrolling and live data updates - with
